@@ -1,0 +1,23 @@
+# Build outputs
+build/
+target/
+out/
+dist/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.wasm
+
+# Tooling
+node_modules/
+.cache/
+.DS_Store
+*.log
+
+# Editors
+.idea/
+.vscode/
+*.swp

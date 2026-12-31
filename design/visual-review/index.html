@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4F5F2">
+  <title>Hina Design Language · 视觉方向评审</title>
+  <link rel="stylesheet" href="assets/css/geist.css">
+  <link rel="stylesheet" href="assets/css/notosc.css">
+  <link rel="stylesheet" href="assets/css/review.css">
+  <script src="assets/js/review.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 原创线性图标：24px 网格，1.75px 描边，圆角端点 -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-1.8 2H5.5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7.2L18 7.8V20.5H6.5z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 12.5h5M9.5 16h5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M5 5.5h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-7l-4.5 3v-3H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5h12l-1.2-2V10a4.8 4.8 0 0 0-9.6 0v4.5z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 17h2.5M11 17h9"/><circle cx="15.2" cy="7" r="2.3"/><circle cx="8.8" cy="17" r="2.3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5z"/><path d="M4.5 12.5L12 16.7l7.5-4.2"/><path d="M4.5 16L12 20.2l7.5-4.2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-mesa" viewBox="0 0 24 24"><path d="M5 8h14M7 12.5h10M9.5 17h5" stroke-width="2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <header class="topbar" id="top">
+    <div class="topbar__inner wrap">
+      <a class="brand" href="#top" aria-label="Hina Design Language 首页">
+        <span class="brand__word">Hina</span><span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__rule" aria-hidden="true"></span>
+        <span class="brand__sub">Design Language</span>
+      </a>
+      <div class="topbar__right">
+        <span class="topbar__meta">视觉方向评审 · 0.1</span>
+        <div class="segmented segmented--sm theme-switch" role="group" aria-label="切换预览主题">
+          <button type="button" class="segmented__btn" data-theme-option="light" aria-pressed="true">浅色</button>
+          <button type="button" class="segmented__btn" data-theme-option="dark" aria-pressed="false">深色</button>
+          <button type="button" class="segmented__btn" data-theme-option="contrast" aria-pressed="false">高对比</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ── Hero ─────────────────────────────────────────── -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="kicker">Hina Design Language · 视觉方向评审</p>
+        <h1 id="hero-title">清晰，<br>安静，<br>平面。</h1>
+        <p class="lede">Hina 的界面不靠装饰建立个性。中性表面、清晰的字体层级、细线分隔，以及唯一克制的钴蓝强调——让注意力落在内容和操作上。</p>
+        <p class="hero__note">为桌面、触控与 Web 设计的一套统一语言；平台只改变手感，不改变性格。</p>
+      </div>
+
+      <aside class="specimen" aria-label="Hina 字体与色彩样本">
+        <div class="specimen__head">
+          <span class="mono">Specimen 01</span>
+          <span class="mono">Light / Dark / Contrast</span>
+        </div>
+        <div class="specimen__type">
+          <span class="specimen__hina">Hina</span>
+          <span class="specimen__cn">清晰 · 克制 · 平面</span>
+        </div>
+        <div class="specimen__meta">
+          <div><span class="micro-label">拉丁与数字</span><span>Geist · 400 / 500 / 600</span></div>
+          <div><span class="micro-label">中文</span><span>Noto Sans SC · 400 / 500 / 600</span></div>
+        </div>
+        <div class="specimen__swatches" aria-hidden="true">
+          <div class="specimen__swatch specimen__swatch--canvas"><span>canvas</span></div>
+          <div class="specimen__swatch specimen__swatch--surface"><span>surface</span></div>
+          <div class="specimen__swatch specimen__swatch--ink"><span>ink</span></div>
+          <div class="specimen__swatch specimen__swatch--muted"><span>muted</span></div>
+          <div class="specimen__swatch specimen__swatch--accent"><span>accent</span></div>
+        </div>
+        <div class="specimen__foot">
+          <span>4pt 栅格</span><span>8 / 12 圆角</span><span>1px 细线</span><span>无渐变</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="principles wrap" aria-label="设计原则">
+      <div class="principle">
+        <span class="principle__label">表面</span>
+        <p>实色分层，细线定界。不用渐变、玻璃或装饰阴影。</p>
+      </div>
+      <div class="principle">
+        <span class="principle__label">层级</span>
+        <p>字号、字重、留白与对齐决定视线顺序，而不是颜色堆叠。</p>
+      </div>
+      <div class="principle">
+        <span class="principle__label">强调</span>
+        <p>只有一个钴蓝。它属于主操作、当前选中与焦点环。</p>
+      </div>
+    </div>
+
+    <!-- ── Desktop mock ──────────────────────────────────── -->
+    <section class="section wrap" id="desktop" aria-labelledby="desktop-title">
+      <header class="section-head">
+        <div>
+          <p class="kicker">桌面界面 · Mesa 项目工作台</p>
+          <h2 id="desktop-title">一套 token，撑起真实的复杂界面</h2>
+        </div>
+        <p class="section-head__side">桌面 profile<br>32px 控件 · 8px 圆角 · 14/22 正文</p>
+      </header>
+
+      <div class="app" role="group" aria-label="Mesa 项目工作台界面预览">
+        <div class="app__top">
+          <div class="app__brand">
+            <span class="app-mark" aria-hidden="true"><svg class="icon"><use href="#i-mesa"/></svg></span>
+            <span class="app__brand-name">Mesa</span>
+          </div>
+          <div class="app__crumb">青禾工作室<span class="crumb-sep">/</span><span>项目</span></div>
+          <label class="app__search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" placeholder="搜索项目与文件" aria-label="搜索项目与文件">
+            <kbd>⌘K</kbd>
+          </label>
+          <div class="app__tools">
+            <button type="button" class="icon-btn icon-btn--ghost" aria-label="帮助"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+            <button type="button" class="icon-btn icon-btn--ghost" aria-label="通知"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="notify-dot" aria-hidden="true"></span></button>
+            <span class="avatar avatar--md" aria-label="林清">林</span>
+          </div>
+        </div>
+
+        <div class="app__body">
+          <aside class="sidebar" aria-label="侧边栏">
+            <nav aria-label="主导航">
+              <a class="nav-item" href="#desktop" aria-current="false"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>概览</span></a>
+              <a class="nav-item is-active" href="#desktop" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>项目</span></a>
+              <a class="nav-item" href="#desktop"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>文件</span></a>
+              <a class="nav-item" href="#desktop"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span>讨论</span><span class="nav-count">3</span></a>
+              <a class="nav-item" href="#desktop"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>日程</span></a>
+            </nav>
+
+            <div class="side-section">
+              <p class="side-label">已固定</p>
+              <a class="side-link" href="#desktop"><span class="side-dot side-dot--accent"></span><span>发布准备</span><span class="side-meta">68</span></a>
+              <a class="side-link" href="#desktop"><span class="side-dot"></span><span>移动端改版</span><span class="side-meta">42</span></a>
+              <a class="side-link" href="#desktop"><span class="side-dot"></span><span>设计系统文档</span><span class="side-meta">81</span></a>
+            </div>
+
+            <div class="side-foot">
+              <div class="side-storage">
+                <div class="side-storage__row"><span>工作区存储</span><span class="mono">68%</span></div>
+                <div class="bar bar--thin"><span style="width:68%"></span></div>
+              </div>
+              <a class="nav-item nav-item--small" href="#desktop"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>设置</span></a>
+              <a class="nav-item nav-item--small" href="#desktop"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span>导入与导出</span></a>
+            </div>
+          </aside>
+
+          <section class="workspace" aria-label="项目列表">
+            <div class="ws-head">
+              <div class="ws-title">
+                <h3>项目</h3>
+                <span class="ws-count">12</span>
+              </div>
+              <div class="ws-actions">
+                <button type="button" class="btn btn--secondary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-filter"/></svg>筛选</button>
+                <button type="button" class="btn btn--primary" data-open-dialog><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>新建项目</button>
+              </div>
+            </div>
+
+            <div class="ws-tabs">
+              <div class="tabs" role="tablist" aria-label="项目筛选">
+                <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">全部<span class="tab__count">5</span></button>
+                <button type="button" class="tab" role="tab" aria-selected="false" data-filter="active">进行中<span class="tab__count">4</span></button>
+                <button type="button" class="tab" role="tab" aria-selected="false" data-filter="archived">已归档<span class="tab__count">1</span></button>
+              </div>
+              <button type="button" class="sort-btn">按最近更新<svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <span class="metric__label">进行中项目</span>
+                <span class="metric__value">8</span>
+                <span class="metric__meta metric__meta--good">较上周 +2</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">本周完成任务</span>
+                <span class="metric__value">24</span>
+                <span class="metric__meta">完成率 86%</span>
+              </div>
+              <div class="metric">
+                <span class="metric__label">平均项目进度</span>
+                <span class="metric__value">63<small>%</small></span>
+                <span class="metric__meta">目标 70%</span>
+              </div>
+            </div>
+
+            <table class="projects">
+              <thead>
+                <tr>
+                  <th scope="col">项目</th>
+                  <th scope="col">状态</th>
+                  <th scope="col">进度</th>
+                  <th scope="col" class="col-members">成员</th>
+                  <th scope="col" class="col-updated">更新</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-selected" data-group="active">
+                  <td>
+                    <div class="project">
+                      <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+                      <span class="project__text">
+                        <span class="project__name">发布准备</span>
+                        <span class="project__desc">桌面端 0.1 · 12 个任务</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge--accent"><span class="badge__dot"></span>进行中</span></td>
+                  <td>
+                    <div class="progress-cell">
+                      <div class="bar bar--table"><span style="width:68%"></span></div>
+                      <span class="project__pct">68%</span>
+                    </div>
+                  </td>
+                  <td class="col-members">
+                    <div class="avatars">
+                      <span class="avatar avatar--sm avatar--a">林</span><span class="avatar avatar--sm avatar--b">周</span><span class="avatar avatar--sm avatar--c">许</span><span class="avatar avatar--sm avatar--more">+2</span>
+                    </div>
+                  </td>
+                  <td class="col-updated"><span class="updated">今天 10:24</span></td>
+                </tr>
+                <tr data-group="review">
+                  <td>
+                    <div class="project">
+                      <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                      <span class="project__text">
+                        <span class="project__name">移动端改版</span>
+                        <span class="project__desc">触控 profile · 9 个任务</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge--warning"><span class="badge__dot"></span>评审中</span></td>
+                  <td>
+                    <div class="progress-cell">
+                      <div class="bar bar--table"><span style="width:42%"></span></div>
+                      <span class="project__pct">42%</span>
+                    </div>
+                  </td>
+                  <td class="col-members">
+                    <div class="avatars">
+                      <span class="avatar avatar--sm avatar--b">周</span><span class="avatar avatar--sm avatar--a">林</span>
+                    </div>
+                  </td>
+                  <td class="col-updated"><span class="updated">昨天 17:05</span></td>
+                </tr>
+                <tr data-group="active">
+                  <td>
+                    <div class="project">
+                      <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+                      <span class="project__text">
+                        <span class="project__name">设计系统文档</span>
+                        <span class="project__desc">Hina Design Language · 5 个任务</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge--accent"><span class="badge__dot"></span>进行中</span></td>
+                  <td>
+                    <div class="progress-cell">
+                      <div class="bar bar--table"><span style="width:81%"></span></div>
+                      <span class="project__pct">81%</span>
+                    </div>
+                  </td>
+                  <td class="col-members">
+                    <div class="avatars">
+                      <span class="avatar avatar--sm avatar--c">许</span><span class="avatar avatar--sm avatar--a">林</span><span class="avatar avatar--sm avatar--b">周</span>
+                    </div>
+                  </td>
+                  <td class="col-updated"><span class="updated">周一 09:30</span></td>
+                </tr>
+                <tr data-group="active">
+                  <td>
+                    <div class="project">
+                      <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg></span>
+                      <span class="project__text">
+                        <span class="project__name">数据看板</span>
+                        <span class="project__desc">指标口径 · 7 个任务</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge--danger"><span class="badge__dot"></span>受阻</span></td>
+                  <td>
+                    <div class="progress-cell">
+                      <div class="bar bar--table"><span style="width:28%"></span></div>
+                      <span class="project__pct">28%</span>
+                    </div>
+                  </td>
+                  <td class="col-members">
+                    <div class="avatars">
+                      <span class="avatar avatar--sm avatar--a">林</span><span class="avatar avatar--sm avatar--b">周</span>
+                    </div>
+                  </td>
+                  <td class="col-updated"><span class="updated">周五 14:20</span></td>
+                </tr>
+                <tr data-group="archived">
+                  <td>
+                    <div class="project">
+                      <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+                      <span class="project__text">
+                        <span class="project__name">官网重构</span>
+                        <span class="project__desc">静态站点 · 6 个任务</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge--neutral">已归档</span></td>
+                  <td>
+                    <div class="progress-cell">
+                      <div class="bar bar--table bar--muted"><span style="width:100%"></span></div>
+                      <span class="project__pct">100%</span>
+                    </div>
+                  </td>
+                  <td class="col-members">
+                    <div class="avatars">
+                      <span class="avatar avatar--sm avatar--a">林</span><span class="avatar avatar--sm avatar--c">许</span>
+                    </div>
+                  </td>
+                  <td class="col-updated"><span class="updated">11 月 18 日</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <aside class="detail" aria-label="选中项目详情">
+            <div class="detail__top">
+              <div>
+                <p class="micro-label">当前选中</p>
+                <h4>发布准备</h4>
+                <p class="detail__sub">桌面端 0.1 · 12 个任务</p>
+              </div>
+              <button type="button" class="icon-btn icon-btn--ghost" aria-label="项目更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+            </div>
+
+            <div class="detail__progress">
+              <div class="detail__progress-row">
+                <span class="detail__pct">68<small>%</small></span>
+                <span class="detail__progress-label">完成度</span>
+              </div>
+              <div class="bar bar--lg"><span style="width:68%"></span></div>
+              <p class="detail__meta">8 / 12 项任务已完成</p>
+            </div>
+
+            <hr class="rule">
+
+            <div class="checklist">
+              <p class="micro-label">发布检查</p>
+              <label class="check-row"><input type="checkbox" checked><span class="checkbox"><svg class="icon"><use href="#i-check"/></svg></span><span>确定 0.1 颜色角色</span></label>
+              <label class="check-row"><input type="checkbox" checked><span class="checkbox"><svg class="icon"><use href="#i-check"/></svg></span><span>验证焦点顺序</span></label>
+              <label class="check-row"><input type="checkbox"><span class="checkbox"><svg class="icon"><use href="#i-check"/></svg></span><span>补齐高对比主题</span></label>
+              <label class="check-row"><input type="checkbox"><span class="checkbox"><svg class="icon"><use href="#i-check"/></svg></span><span>录制触控交互样本</span></label>
+            </div>
+
+            <hr class="rule">
+
+            <div class="activity">
+              <p class="micro-label">最近活动</p>
+              <div class="activity__item">
+                <span class="avatar avatar--sm avatar--a">林</span>
+                <p><strong>林清</strong> 更新了任务「导航栏密度」<span>2 小时前</span></p>
+              </div>
+              <div class="activity__item">
+                <span class="avatar avatar--sm avatar--b">周</span>
+                <p><strong>周野</strong> 上传了 <code>spec-0.1.pdf</code><span>昨天 18:40</span></p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--ghost btn--wide detail__all">查看全部活动</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="principles principles--mock">
+        <div class="principle"><span class="principle__label">布局</span><p>侧栏、主区、详情三栏由 1px 细线与留白划分，不靠卡片堆叠。</p></div>
+        <div class="principle"><span class="principle__label">数据</span><p>数字用等宽数字与统一字号；状态只用低饱和语义色与圆点表达。</p></div>
+        <div class="principle"><span class="principle__label">层次</span><p>只有详情浮层、菜单与对话框使用阴影；页面主体保持绝对平面。</p></div>
+      </div>
+    </section>
+
+    <!-- ── Touch mock ────────────────────────────────────── -->
+    <section class="section wrap" id="touch" aria-labelledby="touch-title">
+      <header class="section-head">
+        <div>
+          <p class="kicker">触控 profile · 移动端</p>
+          <h2 id="touch-title">同一性格，换一种手感</h2>
+        </div>
+        <p class="section-head__side">逻辑视口 390 × 844<br>最小命中 44pt / 48dp · 正文 16/24</p>
+      </header>
+
+      <div class="touch-layout">
+        <div class="phones">
+          <figure class="phone-figure">
+            <div class="phone" data-theme="light">
+              <div class="phone__screen">
+                <div class="phone__status">
+                  <span class="phone__time">9:41</span>
+                  <span class="phone__status-icons" aria-hidden="true">
+                    <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor" opacity=".4"/></svg>
+                    <svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 10.8a1.2 1.2 0 1 0 0 .01M4.6 7.6a4.8 4.8 0 0 1 6.8 0M1.8 4.5a9 9 0 0 1 12.4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <svg viewBox="0 0 26 12" width="26" height="12"><rect x=".75" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="15.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>
+                  </span>
+                </div>
+
+                <div class="m-content">
+                  <div class="m-head">
+                    <div>
+                      <h3>项目</h3>
+                      <p>3 个进行中</p>
+                    </div>
+                    <button type="button" class="icon-btn icon-btn--ghost icon-btn--touch" aria-label="搜索项目"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+                  </div>
+
+                  <div class="segmented segmented--touch" role="group" aria-label="项目视图">
+                    <button type="button" class="segmented__btn" aria-pressed="true">概览</button>
+                    <button type="button" class="segmented__btn" aria-pressed="false">任务</button>
+                    <button type="button" class="segmented__btn" aria-pressed="false">文件</button>
+                  </div>
+
+                  <div class="m-progress">
+                    <div class="m-progress__row"><span class="m-progress__name">发布准备</span><span class="m-progress__pct">68%</span></div>
+                    <div class="bar bar--touch"><span style="width:68%"></span></div>
+                    <p class="m-progress__meta">8 / 12 项任务<span>今天 10:24 更新</span></p>
+                  </div>
+
+                  <p class="m-label">接下来</p>
+                  <div class="m-list">
+                    <label class="m-task">
+                      <input type="checkbox" checked>
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">确定 0.1 颜色角色</span><span class="m-task__meta">设计系统 · 林清</span></span>
+                    </label>
+                    <label class="m-task">
+                      <input type="checkbox" checked>
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">验证焦点顺序</span><span class="m-task__meta">无障碍 · 周野</span></span>
+                    </label>
+                    <label class="m-task">
+                      <input type="checkbox">
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">补齐高对比主题</span><span class="m-task__meta">主题 · 许宁</span></span>
+                    </label>
+                    <label class="m-task">
+                      <input type="checkbox">
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">录制触控交互样本</span><span class="m-task__meta">动效 · 林清</span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <nav class="m-tabbar" aria-label="底部导航">
+                  <a href="#touch" class="m-tab is-active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>概览</span></a>
+                  <a href="#touch" class="m-tab"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>项目</span></a>
+                  <a href="#touch" class="m-tab"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>通知</span><span class="m-tab__dot" aria-hidden="true"></span></a>
+                  <a href="#touch" class="m-tab"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>我的</span></a>
+                </nav>
+                <div class="phone__home" aria-hidden="true"></div>
+              </div>
+            </div>
+            <figcaption class="phone-caption"><span class="mono">Light</span><span>触控 profile</span></figcaption>
+          </figure>
+
+          <figure class="phone-figure">
+            <div class="phone" data-theme="dark">
+              <div class="phone__screen">
+                <div class="phone__status">
+                  <span class="phone__time">9:41</span>
+                  <span class="phone__status-icons" aria-hidden="true">
+                    <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor" opacity=".4"/></svg>
+                    <svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 10.8a1.2 1.2 0 1 0 0 .01M4.6 7.6a4.8 4.8 0 0 1 6.8 0M1.8 4.5a9 9 0 0 1 12.4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <svg viewBox="0 0 26 12" width="26" height="12"><rect x=".75" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="15.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>
+                  </span>
+                </div>
+
+                <div class="m-content">
+                  <div class="m-head">
+                    <div>
+                      <h3>项目</h3>
+                      <p>3 个进行中</p>
+                    </div>
+                    <button type="button" class="icon-btn icon-btn--ghost icon-btn--touch" aria-label="搜索项目"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+                  </div>
+
+                  <div class="segmented segmented--touch" role="group" aria-label="项目视图">
+                    <button type="button" class="segmented__btn" aria-pressed="true">概览</button>
+                    <button type="button" class="segmented__btn" aria-pressed="false">任务</button>
+                    <button type="button" class="segmented__btn" aria-pressed="false">文件</button>
+                  </div>
+
+                  <div class="m-progress">
+                    <div class="m-progress__row"><span class="m-progress__name">发布准备</span><span class="m-progress__pct">68%</span></div>
+                    <div class="bar bar--touch"><span style="width:68%"></span></div>
+                    <p class="m-progress__meta">8 / 12 项任务<span>今天 10:24 更新</span></p>
+                  </div>
+
+                  <p class="m-label">接下来</p>
+                  <div class="m-list">
+                    <label class="m-task">
+                      <input type="checkbox" checked>
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">确定 0.1 颜色角色</span><span class="m-task__meta">设计系统 · 林清</span></span>
+                    </label>
+                    <label class="m-task">
+                      <input type="checkbox" checked>
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">验证焦点顺序</span><span class="m-task__meta">无障碍 · 周野</span></span>
+                    </label>
+                    <label class="m-task">
+                      <input type="checkbox">
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">补齐高对比主题</span><span class="m-task__meta">主题 · 许宁</span></span>
+                    </label>
+                    <label class="m-task">
+                      <input type="checkbox">
+                      <span class="checkbox checkbox--touch"><svg class="icon"><use href="#i-check"/></svg></span>
+                      <span class="m-task__body"><span class="m-task__title">录制触控交互样本</span><span class="m-task__meta">动效 · 林清</span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <nav class="m-tabbar" aria-label="底部导航">
+                  <a href="#touch" class="m-tab is-active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>概览</span></a>
+                  <a href="#touch" class="m-tab"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>项目</span></a>
+                  <a href="#touch" class="m-tab"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>通知</span><span class="m-tab__dot" aria-hidden="true"></span></a>
+                  <a href="#touch" class="m-tab"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>我的</span></a>
+                </nav>
+                <div class="phone__home" aria-hidden="true"></div>
+              </div>
+            </div>
+            <figcaption class="phone-caption"><span class="mono">Dark</span><span>同一屏幕，同一 token</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="touch-notes">
+          <p class="touch-notes__lead">触控不是把桌面版缩小。视觉 token 不变，人体工学参数由 profile 放大。</p>
+          <dl class="notes">
+            <div class="note"><dt>44 / 48</dt><dd><strong>最小命中区</strong>iOS 44pt、Android 48dp；视觉控件可以更小，命中区不能缩水。</dd></div>
+            <div class="note"><dt>16 / 24</dt><dd><strong>正文放大</strong>正文从 14/22 调到 16/24，间距 token 不变，组件高度增加。</dd></div>
+            <div class="note"><dt>按下</dt><dd><strong>没有 hover</strong>去掉悬停依赖；按下用 10% 平面状态层与 100ms 过渡反馈。</dd></div>
+            <div class="note"><dt>可达</dt><dd><strong>底部优先</strong>主导航落在拇指可达区；安全区与软键盘 insets 由布局自动避让。</dd></div>
+            <div class="note"><dt>系统</dt><dd><strong>原生行为</strong>滚动惯性、边缘返回、长按与系统面板沿用平台约定。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Foundations ───────────────────────────────────── -->
+    <section class="section wrap" id="foundations" aria-labelledby="foundations-title">
+      <header class="section-head">
+        <div>
+          <p class="kicker">Foundations</p>
+          <h2 id="foundations-title">先定 token，再谈控件</h2>
+        </div>
+        <p class="section-head__side">颜色、字体、间距、形状与图标<br>全部是同一套设计变量</p>
+      </header>
+
+      <div class="found-block">
+        <div class="block-head">
+          <h3>颜色角色</h3>
+          <p>随右上角主题实时切换。每个角色都有固定职责，不允许用装饰性颜色替代。</p>
+        </div>
+        <div class="palette" aria-label="当前主题的主要颜色角色">
+          <div class="swatch" data-token="canvas"><span class="swatch__chip"></span><span class="swatch__name">canvas</span><span class="swatch__hex" data-hex-for="canvas">#F4F5F2</span></div>
+          <div class="swatch" data-token="surface"><span class="swatch__chip"></span><span class="swatch__name">surface</span><span class="swatch__hex" data-hex-for="surface">#FFFFFF</span></div>
+          <div class="swatch" data-token="ink"><span class="swatch__chip"></span><span class="swatch__name">ink</span><span class="swatch__hex" data-hex-for="ink">#101317</span></div>
+          <div class="swatch" data-token="muted"><span class="swatch__chip"></span><span class="swatch__name">text.muted</span><span class="swatch__hex" data-hex-for="muted">#5C6470</span></div>
+          <div class="swatch" data-token="accent"><span class="swatch__chip"></span><span class="swatch__name">accent</span><span class="swatch__hex" data-hex-for="accent">#2E54D9</span></div>
+        </div>
+        <div class="subpalette" aria-label="强调与语义颜色">
+          <div class="miniswatch" data-token="accentHover"><span class="miniswatch__chip"></span><code>accent.hover</code><span data-hex-for="accentHover">#2445BC</span></div>
+          <div class="miniswatch" data-token="accentWash"><span class="miniswatch__chip"></span><code>accent.wash</code><span data-hex-for="accentWash">#E9EDFB</span></div>
+          <div class="miniswatch" data-token="success"><span class="miniswatch__chip"></span><code>success</code><span data-hex-for="success">#1D7A52</span></div>
+          <div class="miniswatch" data-token="warning"><span class="miniswatch__chip"></span><code>warning</code><span data-hex-for="warning">#8A5000</span></div>
+          <div class="miniswatch" data-token="danger"><span class="miniswatch__chip"></span><code>danger</code><span data-hex-for="danger">#C43225</span></div>
+          <div class="miniswatch" data-token="focus"><span class="miniswatch__chip"></span><code>focus.ring</code><span data-hex-for="focus">#2E54D9</span></div>
+        </div>
+        <p class="block-note">正文对比度 ≥ 4.5:1，非文本关键元素 ≥ 3:1；状态不只用颜色表达，始终配合文字或形状。</p>
+      </div>
+
+      <div class="found-block type-block">
+        <div class="block-head">
+          <h3>字体与层级</h3>
+          <p>两种开源可变字体：Geist 承担拉丁与数字，Noto Sans SC 承担中文。只用 400 / 500 / 600 三档字重。</p>
+        </div>
+        <div class="type-grid">
+          <div class="type-specimen">
+            <p class="type-specimen__cn">界面退到<br>内容之后。</p>
+            <p class="type-specimen__en">The interface steps back, so content can speak.</p>
+            <p class="type-specimen__meta"><span class="mono">Geist</span> + <span class="mono">Noto Sans SC</span> · 可变字体 · OFL</p>
+          </div>
+          <div class="type-scale" aria-label="类型阶梯">
+            <div class="type-row"><div class="type-row__meta"><strong>Display</strong><span>32 / 40 · 600</span></div><span class="type-row__sample" style="font-size:32px;line-height:40px;font-weight:600;letter-spacing:-0.02em">清晰，安静，平面。</span></div>
+            <div class="type-row"><div class="type-row__meta"><strong>Title</strong><span>24 / 32 · 600</span></div><span class="type-row__sample" style="font-size:24px;line-height:32px;font-weight:600">项目概览</span></div>
+            <div class="type-row"><div class="type-row__meta"><strong>Heading</strong><span>20 / 28 · 600</span></div><span class="type-row__sample" style="font-size:20px;line-height:28px;font-weight:600">发布准备</span></div>
+            <div class="type-row"><div class="type-row__meta"><strong>Body large</strong><span>16 / 24 · 400</span></div><span class="type-row__sample" style="font-size:16px;line-height:24px">中性表面、细线分隔与单一的钴蓝强调。</span></div>
+            <div class="type-row"><div class="type-row__meta"><strong>Body</strong><span>14 / 22 · 400</span></div><span class="type-row__sample" style="font-size:14px;line-height:22px">使用清晰的层级，让内容成为焦点。</span></div>
+            <div class="type-row"><div class="type-row__meta"><strong>Label</strong><span>14 / 20 · 500</span></div><span class="type-row__sample" style="font-size:14px;line-height:20px;font-weight:500">新建项目</span></div>
+            <div class="type-row"><div class="type-row__meta"><strong>Caption</strong><span>12 / 16 · 400</span></div><span class="type-row__sample type-row__sample--muted" style="font-size:12px;line-height:16px">今天 10:24 更新 · 林清</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="found-block geo-block">
+        <div class="block-head">
+          <h3>间距、形状、描边与图标</h3>
+          <p>4pt 基础栅格；圆角只用 4 / 8 / 12 与胶囊；描边是结构，不是装饰；图标来自同一套 24px 网格。</p>
+        </div>
+        <div class="geo-grid">
+          <div class="geo-col">
+            <p class="micro-label">间距标尺</p>
+            <div class="ruler" aria-label="间距 token">
+              <div class="ruler__row"><span class="mono">4</span><i style="width:4px"></i></div>
+              <div class="ruler__row"><span class="mono">8</span><i style="width:8px"></i></div>
+              <div class="ruler__row"><span class="mono">12</span><i style="width:12px"></i></div>
+              <div class="ruler__row"><span class="mono">16</span><i style="width:16px"></i></div>
+              <div class="ruler__row"><span class="mono">24</span><i style="width:24px"></i></div>
+              <div class="ruler__row"><span class="mono">32</span><i style="width:32px"></i></div>
+              <div class="ruler__row"><span class="mono">48</span><i style="width:48px"></i></div>
+              <div class="ruler__row"><span class="mono">64</span><i style="width:64px"></i></div>
+            </div>
+          </div>
+          <div class="geo-col">
+            <p class="micro-label">圆角</p>
+            <div class="radius-row">
+              <div class="radius-sample"><span style="border-radius:4px"></span><code>4</code></div>
+              <div class="radius-sample"><span style="border-radius:8px"></span><code>8</code></div>
+              <div class="radius-sample"><span style="border-radius:12px"></span><code>12</code></div>
+              <div class="radius-sample"><span style="border-radius:999px"></span><code>full</code></div>
+            </div>
+            <p class="micro-label micro-label--spaced">描边与焦点</p>
+            <div class="stroke-row">
+              <div class="stroke-sample"><span class="stroke-line"></span><code>1px · outline</code></div>
+              <div class="stroke-sample"><span class="stroke-line stroke-line--strong"></span><code>1px · strong</code></div>
+              <div class="stroke-sample"><span class="focus-sample">Aa</span><code>2px · focus</code></div>
+            </div>
+          </div>
+          <div class="geo-col geo-col--icons">
+            <p class="micro-label">原创线性图标 · 24 网格 / 1.75px / 圆角端点</p>
+            <div class="icon-grid" aria-label="图标样例">
+              <span class="icon-cell"><svg class="icon"><use href="#i-home"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-folder"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-file"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-message"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-calendar"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-search"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-plus"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-filter"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-bell"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-sliders"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-check"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-upload"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-more"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-layers"/></svg></span>
+              <span class="icon-cell"><svg class="icon"><use href="#i-grid"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Components ────────────────────────────────────── -->
+    <section class="section wrap" id="components" aria-labelledby="components-title">
+      <header class="section-head">
+        <div>
+          <p class="kicker">Components &amp; states</p>
+          <h2 id="components-title">控件是 token 的组合，不是皮肤</h2>
+        </div>
+        <p class="section-head__side">按钮、输入、选择、反馈、菜单与对话框<br>均可直接点击试用</p>
+      </header>
+
+      <div class="board">
+        <div class="cell cell--7">
+          <div class="cell__head"><h3>按钮</h3><span>高度 32 · 圆角 8 · 14/20 中等</span></div>
+          <div class="specimen-row">
+            <button type="button" class="btn btn--primary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>新建项目</button>
+            <button type="button" class="btn btn--secondary"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-filter"/></svg>筛选</button>
+            <button type="button" class="btn btn--ghost">稍后处理</button>
+            <button type="button" class="btn btn--danger">删除项目</button>
+            <button type="button" class="btn btn--primary" disabled>保存中</button>
+          </div>
+          <div class="specimen-row specimen-row--tight">
+            <button type="button" class="icon-btn icon-btn--outline" aria-label="添加"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button type="button" class="icon-btn icon-btn--outline" aria-label="筛选"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg></button>
+            <button type="button" class="icon-btn icon-btn--outline" aria-label="更多"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+            <span class="specimen-hint">图标按钮 32 × 32；悬停 6% 状态层，按下 10%。</span>
+          </div>
+        </div>
+
+        <div class="cell cell--5">
+          <div class="cell__head"><h3>输入</h3><span>高度 36 · 标签在上 · 错误在下</span></div>
+          <div class="field">
+            <label for="demo-name">项目名称</label>
+            <input class="input" id="demo-name" type="text" value="发布准备" autocomplete="off">
+            <p class="field__hint">将显示在工作区与通知中。</p>
+          </div>
+          <div class="field field--error">
+            <label for="demo-email">通知邮箱</label>
+            <input class="input is-invalid" id="demo-email" type="email" value="lin@studio" aria-invalid="true" aria-describedby="demo-email-error">
+            <p class="field__error" id="demo-email-error">请输入完整的工作邮箱地址。</p>
+          </div>
+        </div>
+
+        <div class="cell cell--5">
+          <div class="cell__head"><h3>选择</h3><span>开关、复选、单选与滑杆</span></div>
+          <div class="select-stack">
+            <div class="select-row">
+              <span class="select-row__label">自动保存更新</span>
+              <label class="switch"><input type="checkbox" checked aria-label="自动保存更新"><span class="switch__track"><span class="switch__thumb"></span></span></label>
+            </div>
+            <div class="select-row">
+              <span class="select-row__label">每周摘要</span>
+              <label class="switch"><input type="checkbox" aria-label="每周摘要"><span class="switch__track"><span class="switch__thumb"></span></span></label>
+            </div>
+          </div>
+          <div class="choice-row">
+            <label class="choice"><input type="checkbox" checked><span class="checkbox"><svg class="icon"><use href="#i-check"/></svg></span><span>包含归档项目</span></label>
+            <label class="choice"><input type="checkbox"><span class="checkbox"><svg class="icon"><use href="#i-check"/></svg></span><span>发送完成通知</span></label>
+          </div>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="density" checked><span class="radio"></span><span>舒适</span></label>
+            <label class="choice"><input type="radio" name="density"><span class="radio"></span><span>紧凑</span></label>
+          </div>
+          <div class="slider-row">
+            <label for="demo-zoom" class="slider-row__label">界面缩放</label>
+            <input type="range" id="demo-zoom" min="80" max="140" step="10" value="100">
+            <output id="demo-zoom-out" for="demo-zoom" class="mono">100%</output>
+          </div>
+        </div>
+
+        <div class="cell cell--7">
+          <div class="cell__head"><h3>导航与数据</h3><span>标签页、徽章、进度与成员</span></div>
+          <div class="tabs tabs--board js-tabs" role="tablist" aria-label="示例标签页">
+            <button type="button" class="tab is-active" role="tab" aria-selected="true">概览</button>
+            <button type="button" class="tab" role="tab" aria-selected="false">活动</button>
+            <button type="button" class="tab" role="tab" aria-selected="false">设置</button>
+          </div>
+          <div class="specimen-row specimen-row--badges">
+            <span class="badge badge--accent"><span class="badge__dot"></span>进行中</span>
+            <span class="badge badge--warning"><span class="badge__dot"></span>评审中</span>
+            <span class="badge badge--danger"><span class="badge__dot"></span>受阻</span>
+            <span class="badge badge--success"><span class="badge__dot"></span>已完成</span>
+            <span class="badge badge--neutral">已归档</span>
+          </div>
+          <div class="data-row">
+            <div class="data-block">
+              <div class="data-block__head"><span>本周目标</span><span class="mono">86%</span></div>
+              <div class="bar bar--md"><span style="width:86%"></span></div>
+            </div>
+            <div class="ring-wrap">
+              <svg class="ring" width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="发布准备完成度 68%">
+                <circle cx="28" cy="28" r="24" class="ring__track"/>
+                <circle cx="28" cy="28" r="24" class="ring__fill" stroke-dasharray="150.8" stroke-dashoffset="48.3"/>
+              </svg>
+              <div class="ring-wrap__text"><strong>68%</strong><span>发布准备</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell cell--7">
+          <div class="cell__head"><h3>浮层与反馈</h3><span>Elevation 只属于菜单、提示与对话框</span></div>
+          <div class="overlay-demo">
+            <div class="menu-sample" role="presentation" aria-label="菜单样式示例">
+              <p class="menu-sample__label micro-label">菜单 · Elevation 1</p>
+              <div class="menu" aria-hidden="true">
+                <span class="menu__item"><svg class="icon icon--sm"><use href="#i-upload"/></svg>导出为…</span>
+                <span class="menu__item"><svg class="icon icon--sm"><use href="#i-layers"/></svg>复制到工作区</span>
+                <span class="menu__divider"></span>
+                <span class="menu__item menu__item--danger"><svg class="icon icon--sm"><use href="#i-x"/></svg>删除项目</span>
+              </div>
+            </div>
+            <div class="tooltip-sample">
+              <p class="menu-sample__label micro-label">工具提示</p>
+              <div class="tooltip-demo" aria-hidden="true">
+                <span class="tooltip-bubble">复制链接</span>
+                <span class="tooltip-arrow"></span>
+                <span class="icon-btn icon-btn--outline icon-btn--static"><svg class="icon"><use href="#i-upload"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="banner" role="note">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+            <p>有 2 个任务等待评审。<button type="button" class="text-link">查看任务</button></p>
+            <button type="button" class="icon-btn icon-btn--ghost icon-btn--tiny" aria-label="关闭提示"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+
+          <div class="specimen-row specimen-row--dialog">
+            <button type="button" class="btn btn--secondary" data-open-dialog>打开对话框</button>
+            <span class="specimen-hint">Elevation 2 · 初始焦点在输入框 · Esc 关闭 · 遮罩点击关闭</span>
+          </div>
+        </div>
+
+        <div class="cell cell--5">
+          <div class="cell__head"><h3>动效</h3><span>只解释变化，不表演</span></div>
+          <div class="motion-demo" id="motion-demo">
+            <div class="motion-row">
+              <div class="motion-row__meta"><span>Fast</span><code>100ms</code></div>
+              <div class="motion-track"><span class="motion-piece" data-duration="100"></span></div>
+            </div>
+            <div class="motion-row">
+              <div class="motion-row__meta"><span>Normal</span><code>160ms</code></div>
+              <div class="motion-track"><span class="motion-piece" data-duration="160"></span></div>
+            </div>
+            <div class="motion-row">
+              <div class="motion-row__meta"><span>Slow</span><code>240ms</code></div>
+              <div class="motion-track"><span class="motion-piece" data-duration="240"></span></div>
+            </div>
+            <div class="motion-foot">
+              <button type="button" class="btn btn--secondary" id="play-motion">播放动效</button>
+              <span class="specimen-hint">cubic-bezier(0.2, 0, 0, 1)；减少动态效果时即时完成。</span>
+            </div>
+            <p class="visually-hidden" id="motion-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="cell cell--12">
+          <div class="cell__head"><h3>状态样本</h3><span>空、加载与错误都要告诉用户下一步</span></div>
+          <div class="states-grid">
+            <div class="state-item">
+              <p class="micro-label">空状态</p>
+              <div class="state-card">
+                <span class="state-icon" aria-hidden="true"><svg class="icon"><use href="#i-folder"/></svg></span>
+                <div class="state-copy"><strong>还没有归档项目</strong><span>归档后的项目会出现在这里。</span></div>
+                <button type="button" class="btn btn--secondary btn--small">查看全部项目</button>
+              </div>
+            </div>
+            <div class="state-item">
+              <p class="micro-label">加载状态</p>
+              <div class="skeleton-list" role="status" aria-label="正在加载项目列表">
+                <div class="skeleton-row">
+                  <span class="skeleton skeleton--icon"></span>
+                  <div class="skeleton-lines"><span class="skeleton skeleton--w60"></span><span class="skeleton skeleton--w40"></span></div>
+                  <span class="skeleton skeleton--pill"></span>
+                </div>
+                <div class="skeleton-row">
+                  <span class="skeleton skeleton--icon"></span>
+                  <div class="skeleton-lines"><span class="skeleton skeleton--w60"></span><span class="skeleton skeleton--w40"></span></div>
+                  <span class="skeleton skeleton--pill"></span>
+                </div>
+              </div>
+            </div>
+            <div class="state-item">
+              <p class="micro-label">错误状态</p>
+              <div class="state-card">
+                <span class="state-icon state-icon--danger" aria-hidden="true"><svg class="icon"><use href="#i-info"/></svg></span>
+                <div class="state-copy"><strong>无法读取项目列表</strong><span>检查网络连接后重试。</span></div>
+                <button type="button" class="btn btn--secondary btn--small">重试</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Platforms & rules ─────────────────────────────── -->
+    <section class="section wrap" id="platform" aria-labelledby="platform-title">
+      <header class="section-head">
+        <div>
+          <p class="kicker">Platform adaptation</p>
+          <h2 id="platform-title">同一种 Hina，不同的手感</h2>
+        </div>
+        <p class="section-head__side">统一的是设计语言<br>变化的是人体工学与系统约定</p>
+      </header>
+
+      <div class="platform-grid">
+        <div class="profile-table" role="table" aria-label="桌面与触控 profile 差异">
+          <div class="profile-row profile-row--head" role="row">
+            <span role="columnheader">项目</span><span role="columnheader">桌面 profile</span><span role="columnheader">触控 profile</span>
+          </div>
+          <div class="profile-row" role="row"><span role="cell">控件高度</span><span role="cell">28 / 32 / 36</span><span role="cell">最小命中 44pt / 48dp</span></div>
+          <div class="profile-row" role="row"><span role="cell">默认正文</span><span role="cell">14 / 22</span><span role="cell">16 / 24</span></div>
+          <div class="profile-row" role="row"><span role="cell">交互状态</span><span role="cell">hover / pressed / focus / disabled</span><span role="cell">pressed / focus / disabled，无 hover 依赖</span></div>
+          <div class="profile-row" role="row"><span role="cell">导航方式</span><span role="cell">侧边栏、工具栏、应用菜单</span><span role="cell">底部导航、返回手势、安全区</span></div>
+          <div class="profile-row" role="row"><span role="cell">字体与缩放</span><span role="cell">本地缩放、键盘快捷键</span><span role="cell">系统文字缩放、软键盘 insets</span></div>
+          <div class="profile-row" role="row"><span role="cell">窗口约定</span><span role="cell">原生标题栏位置、⌘ / Ctrl 键位</span><span role="cell">全屏表面、系统面板与权限弹窗</span></div>
+        </div>
+
+        <aside class="hig-note">
+          <p class="micro-label">规范来源</p>
+          <p>以 Apple HIG、Material 3、Fluent 2 / Windows 11、GNOME HIG 与 WCAG 2.2 AA 作为行为与无障碍约束，不照搬它们的视觉皮肤。</p>
+          <hr class="rule">
+          <p class="micro-label">平台只改变什么</p>
+          <ul class="plain-list">
+            <li>触控尺寸、密度与间距</li>
+            <li>窗口控制位置、菜单与快捷键</li>
+            <li>滚动惯性、返回手势、安全区</li>
+            <li>输入法、屏幕阅读器、文字缩放</li>
+          </ul>
+          <p class="micro-label">平台不改变什么</p>
+          <ul class="plain-list">
+            <li>颜色角色、字体家族与比例</li>
+            <li>圆角、描边、图标与控件形态</li>
+            <li>状态反馈与动效时间 token</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="rules-grid" aria-label="视觉规则">
+        <div class="rules">
+          <h3><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>使用</h3>
+          <ul>
+            <li>中性表面与实色分层</li>
+            <li>1px 细描边与清晰对齐</li>
+            <li>单一钴蓝强调色</li>
+            <li>克制的状态色，始终配合文字</li>
+            <li>4 / 8 / 12 圆角与 4pt 栅格</li>
+            <li>有目的、可中断的动效</li>
+            <li>系统原生窗口与面板约定</li>
+          </ul>
+        </div>
+        <div class="rules rules--no">
+          <h3><svg class="icon icon--sm" aria-hidden="true"><use href="#i-x"/></svg>不使用</h3>
+          <ul>
+            <li>渐变、玻璃拟态、霓虹发光</li>
+            <li>动漫角色、插画或吉祥物</li>
+            <li>樱粉、婴儿蓝或少女风配色</li>
+            <li>默认卡片阴影与彩虹状态色</li>
+            <li>粘贴个人网站的配色或版式</li>
+            <li>无意义的循环动效</li>
+            <li>只靠颜色表达状态</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner wrap">
+      <div class="brand brand--footer"><span class="brand__word">Hina</span><span class="brand__dot" aria-hidden="true"></span><span class="brand__sub">Design Language</span></div>
+      <p>视觉方向评审稿 · 0.1 · 2026-12-31 · 本页是 HTML 风格样稿，不是 Hina-UI 引擎输出。</p>
+    </div>
+  </footer>
+
+  <!-- Demo dialog -->
+  <dialog class="dialog" id="demo-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+    <form method="dialog" class="dialog__panel">
+      <div class="dialog__head">
+        <div>
+          <h3 id="dialog-title">新建项目</h3>
+          <p id="dialog-desc">项目会出现在当前工作区，成员可以立即看到。</p>
+        </div>
+        <button type="submit" class="icon-btn icon-btn--ghost" value="cancel" aria-label="关闭对话框"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="dialog__body">
+        <div class="field">
+          <label for="dialog-name">项目名称</label>
+          <input class="input" id="dialog-name" name="project-name" type="text" value="官网重构" autocomplete="off" autofocus>
+        </div>
+        <div class="field">
+          <span class="field__label" id="dialog-template-label">模板</span>
+          <div class="segmented segmented--md" role="group" aria-labelledby="dialog-template-label">
+            <button type="button" class="segmented__btn" aria-pressed="true">空白项目</button>
+            <button type="button" class="segmented__btn" aria-pressed="false">带任务清单</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dialog-desc-input">描述 <span class="field__optional">可选</span></label>
+          <input class="input" id="dialog-desc-input" type="text" placeholder="一句话说明这个项目要完成什么" autocomplete="off">
+        </div>
+      </div>
+      <div class="dialog__foot">
+        <button type="submit" class="btn btn--ghost" value="cancel">取消</button>
+        <button type="submit" class="btn btn--primary" value="confirm">创建项目</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">
+    <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>
+    <span id="toast-text"></span>
+  </div>
+</body>
+</html>
